@@ -11,11 +11,11 @@ def calcular_brillos(R,G,B):
     [ 3, 11,  1,  9],
     [15,  7, 13,  5],
     ]
-    for y in range(144):
+    for x in range(160):
         fila = []
-        for x in range(160):
-            brillo_pixel:float = (R[x,y] + G[x,y] + B[x,y])/3
-            ajuste:float = (((BAYER_4[y%4][x%4] + 0.5)/16)-0.5)*64
+        for y in range(144):
+            brillo_pixel:float = (R[y,x] + G[y,x] + B[y,x])/3
+            ajuste:float = (((BAYER_4[x%4][y%4] + 0.5)/16)-0.5)*64
             brillo_pixel += ajuste
             indice:int = math.floor(brillo_pixel/64)
             fila.append(colores_gameboy[indice])
@@ -30,7 +30,10 @@ def filtro_gameboy(nombre_imagen:str):
     G = matriz_colores[:, :, 1]
     B = matriz_colores[:, :, 2]
     matriz_gameboy:list = calcular_brillos(R, G, B)
-    imagen_filtro = Image.fromarray(matriz_gameboy)
+    imagen_filtro = Image.fromarray(np.array(matriz_gameboy, dtype=np.uint8))
     return imagen_filtro
 
-    
+
+imagen = "workshop-git/materiales/statue_of_liberty.jpg"
+filtro = filtro_gameboy(imagen)
+filtro.show()
