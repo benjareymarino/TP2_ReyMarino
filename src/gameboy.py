@@ -31,5 +31,6 @@ def filtro_gameboy(nombre_imagen:str):
     B = matriz_colores[:, :, 2]
     matriz_gameboy:list = calcular_brillos(R, G, B)
     imagen_filtro = Image.fromarray(matriz_gameboy)
+    return imagen_filtro
 
     
