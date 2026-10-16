@@ -19,7 +19,9 @@ def main():
     if pantalla == "crt":
         desplazamiento:int = input("Ingrese el desplazamiento de canales (default=3): ")
         if desplazamiento.isdecimal():
-            if int(desplazamiento) < 0:
+            if desplazamiento == "":
+                desplazamiento = 3
+            elif int(desplazamiento) < 0:
                 return "El desplazamiento debe ser un número entero positivo."
             else:
                 return "El desplazamiento debe ser un número entero positivo."

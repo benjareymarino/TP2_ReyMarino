@@ -1,6 +1,6 @@
 from PIL import Image
 import numpy as np
-import math
+import math, os
 
 def calcular_brillos(R,G,B)->list:
     colores_gameboy = [(15, 56, 15), (48, 98, 48), (139, 172, 15), (155, 188, 15)]
@@ -33,7 +33,6 @@ def filtro_gameboy(nombre_imagen:str)->np.ndarray:
     imagen_filtro = Image.fromarray(np.array(matriz_gameboy, dtype=np.uint8))
     return imagen_filtro
 
-
-imagen = "workshop-git/materiales/statue_of_liberty.png"
+imagen = "TP2_ReyMarino/materiales/statue_of_liberty.png"
 filtro = filtro_gameboy(imagen)
-filtro.show()
+
