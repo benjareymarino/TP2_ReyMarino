@@ -2,7 +2,7 @@ from PIL import Image
 import numpy as np
 import math
 
-def calcular_brillos(R,G,B):
+def calcular_brillos(R,G,B)->list:
     colores_gameboy = [(15, 56, 15), (48, 98, 48), (139, 172, 15), (155, 188, 15)]
     nueva_matriz:list = []
     BAYER_4:list = [
@@ -22,7 +22,7 @@ def calcular_brillos(R,G,B):
         nueva_matriz.append(fila)
     return nueva_matriz
 
-def filtro_gameboy(nombre_imagen:str):
+def filtro_gameboy(nombre_imagen:str)->np.ndarray:
     imagen_original = Image.open(nombre_imagen)
     imagen = imagen_original.resize((160,144)).convert("RGB")
     matriz_colores = np.array(imagen).astype(np.int32)
