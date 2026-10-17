@@ -1,6 +1,6 @@
 from PIL import Image
-import numpy as np
-import math, os, insertar_imagen
+import numpy as np, math
+from src import insertar_imagen
 
 def calcular_brillos(R,G,B)->list:
     colores_gameboy = [(15, 56, 15), (48, 98, 48), (139, 172, 15), (155, 188, 15)]

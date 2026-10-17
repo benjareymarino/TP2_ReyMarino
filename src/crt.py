@@ -1,6 +1,6 @@
 from PIL import Image
 import numpy as np
-import math, insertar_imagen
+from src import insertar_imagen
 
 def despl_canal(R:np.ndarray,G:np.ndarray,B:np.ndarray, desplazamiento:int)->np.ndarray:
     nueva_matriz:list = []
@@ -32,7 +32,9 @@ def filtro_crt(nombre_imagen:str, desplazamiento:int)->np.ndarray:
     B = matriz_colores[:, :, 2]
     ya_corrido:np.ndarray =despl_canal(R,G,B,desplazamiento)
     imagen_filtro:Image = Image.fromarray(np.array(ya_corrido, dtype=np.uint8))
-    return imagen_filtro
+    mascara = "TP2_ReyMarino/materiales/tv_mascara.png"
+    instancia = "TP2_ReyMarino/materiales/tv.png"
+    return insertar_imagen.recorte_mascara(imagen_filtro, mascara, instancia)
 
 imagen = "TP2_ReyMarino/materiales/statue_of_liberty.png"
 filtro = filtro_crt(imagen, 3)
