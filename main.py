@@ -2,14 +2,20 @@ import os
 from src import crt, gameboy
 
 def crear_imagen(ruta:str, pantalla:str, salida:str, desplazamiento=3)->None:
+    '''
+    Funcion
+    '''
+
     if pantalla == "gameboy":
         imagen_final = gameboy.filtro_gameboy(ruta)
     else:
         imagen_final = crt.filtro_crt(ruta, desplazamiento)
-    #nombre = os.path.splitext(os.path.basename(ruta))[0]
-    #ruta_final = os.path.join(salida, f"{nombre}_{pantalla}.png")
-    imagen_final.save(salida)#(ruta_final)
+    imagen_final.save(salida)
     print(f"Imagen guardada en {salida}")
+'''
+def comprobar_extension(salida:str)->bool:
+    extenciones_validas:tuple = (".png", ".jpg", ".jpeg", ".bmp", )
+    '''
 
 def main()->None:
     ruta:str = input("Ingrese la ruta de la imagen: ")
@@ -38,10 +44,12 @@ def main()->None:
         print("La ruta es invalida. Por favor, verifique la ruta e intente nuevamente.")
         salida:str = input("Seleccione la ruta para guardar la imagen procesada: ")
         carpeta:str = os.path.dirname(salida)
+
     if pantalla == "gameboy":
         crear_imagen(ruta, pantalla, salida)
     else:
         crear_imagen(ruta, pantalla, salida, int(desplazamiento))
+
 
 if __name__ == "__main__": 
     main()
