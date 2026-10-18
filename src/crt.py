@@ -35,7 +35,8 @@ def filtro_crt(nombre_imagen:str, desplazamiento:int)->np.ndarray:
     mascara = "TP2_ReyMarino/materiales/tv_mascara.png"
     instancia = "TP2_ReyMarino/materiales/tv.png"
     return insertar_imagen.recorte_mascara(imagen_filtro, mascara, instancia)
-
+'''
 imagen = "TP2_ReyMarino/materiales/statue_of_liberty.png"
 filtro = filtro_crt(imagen, 3)
 filtro.show()
+'''

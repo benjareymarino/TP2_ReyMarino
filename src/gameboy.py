@@ -34,7 +34,8 @@ def filtro_gameboy(nombre_imagen:str)->np.ndarray:
     mascara = "TP2_ReyMarino/materiales/gameboy_mascara.png"
     instancia = "TP2_ReyMarino/materiales/gameboy.png"
     return insertar_imagen.recorte_mascara(imagen_filtro, mascara, instancia)
-
+'''
 imagen = "TP2_ReyMarino/materiales/statue_of_liberty.png"
 filtro = filtro_gameboy(imagen)
 filtro.show()
+'''

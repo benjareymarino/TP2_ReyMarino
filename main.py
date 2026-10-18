@@ -6,33 +6,42 @@ def crear_imagen(ruta:str, pantalla:str, salida:str, desplazamiento=3)->None:
         imagen_final = gameboy.filtro_gameboy(ruta)
     else:
         imagen_final = crt.filtro_crt(ruta, desplazamiento)
-
-    ruta_final = os.path.join(ruta)
-    imagen_final.save(ruta_final)
-    print(f"La imagen fue guardada en {salida}")
+    #nombre = os.path.splitext(os.path.basename(ruta))[0]
+    #ruta_final = os.path.join(salida, f"{nombre}_{pantalla}.png")
+    imagen_final.save(salida)#(ruta_final)
+    print(f"Imagen guardada en {salida}")
 
 def main()->None:
     ruta:str = input("Ingrese la ruta de la imagen: ")
     while not os.path.isfile(ruta):
         print("No se encontró la imagen. Por favor, verifique la ruta e intente nuevamente.")
         ruta:str = input("Ingrese la ruta de la imagen: ")
+
     pantalla:str = input("Seleccione la pantalla (gameboy/crt): ")
     while pantalla not in ["gameboy", "crt"]:
         print("Pantalla inválida. Las opciones son 'gameboy' o 'crt'.")
         pantalla:str = input("Seleccione la pantalla (gameboy/crt): ")
+
     if pantalla == "crt":
-        desplazamiento:int = input("Ingrese el desplazamiento de canales (default=3): ")
+        desplazamiento:str = input("Ingrese el desplazamiento de canales (default=3): ")
         if desplazamiento == "":
-            desplazamiento = 3
-        while (not desplazamiento.isdecimal()) or (int(desplazamiento) < 0):
+            desplazamiento = "3"
+        while not desplazamiento.isdecimal():
             print("El desplazamiento debe ser un número entero positivo.")
             desplazamiento:int = input("Ingrese el desplazamiento de canales (default=3): ")
             if desplazamiento == "":
                 desplazamiento = 3
+
     salida:str = input("Seleccione la ruta para guardar la imagen procesada: ")
-    while not os.path.exists(salida):
+    carpeta = os.path.dirname(salida)
+    while carpeta != "" and not os.path.isdir(carpeta):
         print("La ruta es invalida. Por favor, verifique la ruta e intente nuevamente.")
         salida:str = input("Seleccione la ruta para guardar la imagen procesada: ")
-    crear_imagen(ruta, pantalla, salida, int(desplazamiento))
-    
-main()
+        carpeta:str = os.path.dirname(salida)
+    if pantalla == "gameboy":
+        crear_imagen(ruta, pantalla, salida)
+    else:
+        crear_imagen(ruta, pantalla, salida, int(desplazamiento))
+
+if __name__ == "__main__": 
+    main()
