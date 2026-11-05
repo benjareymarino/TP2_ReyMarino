@@ -63,5 +63,3 @@ def recorte_mascara(imagen:Image.Image, mascara:str, instancia:str)->Image.Image
     height:int = y1 - y0 + 1
     imagen:Image.Image = imagen.resize((width, height))
     return crear_imagen(imagen, img_mascara, img_instancia, w_mascara, h_mascara, x0, y0)
-
-
